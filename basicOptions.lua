@@ -323,7 +323,11 @@ StaticPopupDialogs["AIO_RESTORE_SETTINGS"] = {
   OnAccept = addon.RestoreSettings,
   OnShow = function(self)
     -- Disable accept button if we don't have any backups
-    self.button1:SetEnabled(AdvancedInterfaceOptionsSaved.Backups and AdvancedInterfaceOptionsSaved.Backups[1])
+    -- Current dialogs only expose their buttons through GetButton1()
+    local button1 = self.GetButton1 and self:GetButton1() or self.button1
+    if button1 then
+      button1:SetEnabled(AdvancedInterfaceOptionsSaved.Backups and AdvancedInterfaceOptionsSaved.Backups[1] ~= nil)
+    end
   end,
   timeout = 0,
   whileDead = true,
